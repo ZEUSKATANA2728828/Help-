@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alimentação Inteligente PRO</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1a10;
+    --surface: #121f15;
+    --card: #162019;
+    --border: #2a3d2e;
+    --accent: #6ddd7a;
+    --accent2: #b8f5be;
+    --text: #e8f5ea;
+    --muted: #7a9c80;
+    --radius: 18px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 14px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(13,26,16,0.88); backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(42,61,46,0.5);
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; color: var(--accent); }
+  .nav-links { display: flex; gap: 22px; list-style: none; }
+  .nav-links a { color: var(--muted); font-size: 0.82rem; text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 80px 24px 60px; overflow: hidden; z-index: 1;
+  }
+  .hero-glow {
+    position: absolute; width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(109,221,122,0.13) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -60%); pointer-events: none;
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+  @keyframes pulse-glow {
+    0%,100% { opacity: 0.6; transform: translate(-50%,-60%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%,-60%) scale(1.08); }
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(109,221,122,0.1); border: 1px solid rgba(109,221,122,0.25);
+    color: var(--accent); font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 6px 16px; border-radius: 100px; margin-bottom: 28px;
+    animation: fadeDown 0.7s ease both;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif; font-size: clamp(2.8rem,7vw,5.5rem);
+    font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;
+    animation: fadeDown 0.7s 0.1s ease both; opacity: 0; animation-fill-mode: both;
+  }
+  .hero h1 .hl { color: var(--accent); }
+  .hero p {
+    max-width: 520px; margin: 20px auto 0; font-size: 1.05rem; color: var(--muted);
+    line-height: 1.75; font-weight: 300;
+    animation: fadeDown 0.7s 0.2s ease both; opacity: 0; animation-fill-mode: both;
+  }
+  .hero-cta {
+    margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+    animation: fadeDown 0.7s 0.3s ease both; opacity: 0; animation-fill-mode: both;
+  }
+  .btn-primary {
+    background: var(--accent); color: #0d1a10;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem;
+    padding: 14px 28px; border-radius: 100px; border: none; cursor: pointer;
+    transition: all 0.25s ease; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(109,221,122,0.25); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.95rem;
+    padding: 14px 28px; border-radius: 100px; border: 1px solid var(--border);
+    cursor: pointer; transition: all 0.25s ease; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .hero-stats {
+    margin-top: 70px; display: flex; gap: 48px; flex-wrap: wrap; justify-content: center;
+    animation: fadeDown 0.7s 0.4s ease both; opacity: 0; animation-fill-mode: both;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--accent); }
+  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SHARED SECTION */
+  section { position: relative; z-index: 1; padding: 100px 24px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin-bottom: 16px;
+  }
+  .section-label::before { content: ''; display: inline-block; width: 20px; height: 2px; background: var(--accent); border-radius: 2px; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem,4vw,2.8rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 14px; }
+  .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 520px; font-weight: 300; }
+
+  /* TIPS GRID */
+  #dicas { background: var(--surface); }
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 56px; }
+  .tip-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 28px; transition: all 0.3s ease; position: relative; overflow: hidden;
+  }
+  .tip-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--card-accent, var(--accent)); opacity: 0; transition: opacity 0.3s;
+  }
+  .tip-card:hover { transform: translateY(-4px); border-color: rgba(109,221,122,0.3); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+  .tip-card:hover::before { opacity: 1; }
+  .tip-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 18px; background: rgba(109,221,122,0.07); }
+  .tip-card h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+  .tip-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.68; font-weight: 300; }
+  .tip-number { position: absolute; top: 20px; right: 20px; font-family: 'Syne', sans-serif; font-size: 0.7rem; font-weight: 800; color: var(--border); letter-spacing: 0.05em; }
+
+  /* FOODS SECTION */
+  #alimentos { background: var(--bg); }
+  .food-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 40px 0 28px; }
+  .food-tab {
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+    font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700;
+    padding: 9px 18px; border-radius: 100px; cursor: pointer; transition: all 0.22s ease;
+    letter-spacing: 0.04em;
+  }
+  .food-tab:hover { border-color: var(--accent); color: var(--accent); }
+  .food-tab.active { background: rgba(109,221,122,0.12); border-color: var(--accent); color: var(--accent); }
+  .food-panel { display: none; }
+  .food-panel.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .food-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px; display: flex; gap: 14px; align-items: flex-start;
+    transition: all 0.25s ease;
+  }
+  .food-card:hover { transform: translateY(-2px); border-color: rgba(109,221,122,0.2); box-shadow: 0 8px 28px rgba(0,0,0,0.25); }
+  .food-emoji { font-size: 2rem; flex-shrink: 0; margin-top: 2px; }
+  .food-info h4 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+  .food-info p { font-size: 0.78rem; color: var(--muted); line-height: 1.55; font-weight: 300; }
+  .food-kcal {
+    display: inline-block; margin-top: 6px;
+    background: rgba(109,221,122,0.08); color: var(--accent);
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 100px;
+  }
+
+  /* GENERATOR */
+  #gerador { background: var(--surface); text-align: center; }
+  .tip-machine { max-width: 680px; margin: 0 auto; }
+  .tip-display {
+    background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+    padding: 52px 44px; margin: 40px 0; min-height: 190px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: border-color 0.4s ease; position: relative; overflow: hidden;
+  }
+  .tip-display::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(109,221,122,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .tip-display-emoji { font-size: 3.2rem; margin-bottom: 18px; display: block; animation: pop 0.4s cubic-bezier(0.34,1.56,0.64,1) both; }
+  .tip-display-text { font-size: 1.15rem; font-weight: 400; line-height: 1.7; color: var(--text); animation: fadein 0.4s ease both; max-width: 540px; }
+  .tip-category-badge {
+    margin-top: 16px; display: inline-block;
+    background: rgba(109,221,122,0.08); border: 1px solid rgba(109,221,122,0.2);
+    color: var(--accent); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 100px;
+    animation: fadein 0.5s 0.1s ease both;
+  }
+  @keyframes pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
+  @keyframes fadein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .generator-controls { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .btn-generate {
+    background: linear-gradient(135deg, var(--accent), #4ac356); color: #0d1a10;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem;
+    padding: 18px 44px; border-radius: 100px; border: none; cursor: pointer;
+    transition: all 0.25s ease; display: inline-flex; align-items: center; gap: 10px;
+    box-shadow: 0 8px 32px rgba(109,221,122,0.3);
+  }
+  .btn-generate:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 16px 48px rgba(109,221,122,0.4); }
+  .btn-generate:active { transform: scale(0.97); }
+  .btn-generate .spin { display: inline-block; transition: transform 0.4s; }
+  .btn-generate:hover .spin { transform: rotate(90deg); }
+  .tip-progress { width: 100%; max-width: 400px; }
+  .tip-progress-bar-bg { background: var(--border); border-radius: 100px; height: 4px; overflow: hidden; margin-top: 6px; }
+  .tip-progress-bar { height: 100%; background: var(--accent); border-radius: 100px; transition: width 0.5s ease; width: 0%; }
+  .tip-counter { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.05em; }
+  .tip-filter { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+  .filter-btn {
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 100px; cursor: pointer; transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active { background: rgba(109,221,122,0.1); border-color: var(--accent); color: var(--accent); }
+
+  /* JOURNEY */
+  .journey { background: var(--bg); padding: 80px 24px; position: relative; z-index: 1; }
+  .journey-track { display: flex; align-items: flex-start; max-width: 900px; margin: 56px auto 0; position: relative; }
+  .journey-track::before { content: ''; position: absolute; top: 26px; left: 26px; right: 26px; height: 2px; background: var(--border); z-index: 0; }
+  .journey-step { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; position: relative; z-index: 1; }
+  .journey-dot { width: 52px; height: 52px; border-radius: 50%; background: var(--card); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; transition: all 0.3s; }
+  .journey-step.active .journey-dot { background: rgba(109,221,122,0.12); border-color: var(--accent); box-shadow: 0 0 24px rgba(109,221,122,0.2); }
+  .journey-step h4 { font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+  .journey-step.active h4 { color: var(--text); }
+  .journey-step p { font-size: 0.72rem; color: var(--muted); line-height: 1.5; max-width: 96px; font-weight: 300; }
+
+  /* SWAPS */
+  #trocas { background: var(--surface); }
+  .swaps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 56px; }
+  .swap-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 16px; transition: all 0.3s ease; }
+  .swap-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); border-color: rgba(109,221,122,0.2); }
+  .swap-tag { display: inline-block; background: rgba(109,221,122,0.08); color: var(--accent); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; align-self: flex-start; }
+  .swap-row { display: flex; align-items: center; gap: 10px; }
+  .swap-item { flex: 1; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 14px 8px; text-align: center; }
+  .swap-item.bad { border-color: rgba(255,107,107,0.3); background: rgba(255,107,107,0.05); }
+  .swap-item.good { border-color: rgba(109,221,122,0.3); background: rgba(109,221,122,0.05); }
+  .swap-item .emoji { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+  .swap-item .label { font-size: 0.75rem; font-weight: 500; }
+  .swap-item.bad .label { color: #ff6b6b; }
+  .swap-item.good .label { color: var(--accent); }
+  .swap-arrow { font-size: 1.2rem; color: var(--accent); flex-shrink: 0; animation: arrow-pulse 2s ease-in-out infinite; }
+  @keyframes arrow-pulse { 0%,100% { transform: translateX(0); opacity: 0.7; } 50% { transform: translateX(4px); opacity: 1; } }
+  .swap-benefit { font-size: 0.82rem; color: var(--muted); line-height: 1.65; border-top: 1px solid var(--border); padding-top: 14px; font-weight: 300; }
+
+  /* RECIPES */
+  #receitas { background: var(--bg); }
+  .recipes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-top: 56px; }
+  .recipe-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 28px; transition: all 0.3s ease; position: relative; overflow: hidden;
+  }
+  .recipe-card:hover { transform: translateY(-4px); border-color: rgba(109,221,122,0.3); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+  .recipe-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+  .recipe-emoji { font-size: 2.4rem; }
+  .recipe-meta h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+  .recipe-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .recipe-badge { background: rgba(109,221,122,0.08); color: var(--accent); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 100px; }
+  .recipe-badge.time { background: rgba(255,209,102,0.1); color: #ffd166; }
+  .recipe-badge.cal { background: rgba(255,107,107,0.08); color: #ff8585; }
+  .recipe-steps { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .recipe-steps li { font-size: 0.83rem; color: var(--muted); line-height: 1.55; padding-left: 20px; position: relative; font-weight: 300; }
+  .recipe-steps li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem; }
+
+  /* FOOTER */
+  footer { background: var(--surface); border-top: 1px solid var(--border); padding: 52px 24px; text-align: center; position: relative; z-index: 1; }
+  .footer-logo { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--accent); margin-bottom: 14px; }
+  .footer-text { font-size: 0.84rem; color: var(--muted); line-height: 1.7; max-width: 460px; margin: 0 auto; }
+  .footer-divider { width: 40px; height: 2px; background: var(--border); margin: 20px auto; border-radius: 2px; }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    nav { padding: 12px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .tips-grid, .swaps-grid, .recipes-grid { grid-template-columns: 1fr; }
+    .food-panel.active { grid-template-columns: 1fr; }
+    .journey-track { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .journey-track::before { top: 0; left: 26px; right: auto; width: 2px; height: 100%; }
+    .journey-step { flex-direction: row; text-align: left; }
+    .journey-step p { max-width: 200px; }
+    .tip-display { padding: 36px 24px; }
+    .hero-stats { gap: 28px; }
+    section { padding: 70px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🥗 Alimentação Inteligente PRO</div>
+  <ul class="nav-links">
+    <li><a href="#dicas">Hábitos</a></li>
+    <li><a href="#alimentos">Alimentos</a></li>
+    <li><a href="#gerador">Dicas</a></li>
+    <li><a href="#trocas">Trocas</a></li>
+    <li><a href="#receitas">Receitas</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="badge">🌱 Para iniciantes · Resultados reais</div>
+  <h1>Coma melhor.<br>Viva <span class="hl">mais leve</span>.</h1>
+  <p>Hábitos simples e inteligentes para quem quer emagrecer de forma saudável, sem dietas radicais ou sofrimento.</p>
+  <div class="hero-cta">
+    <a href="#dicas" class="btn-primary">Ver os hábitos →</a>
+    <a href="#gerador" class="btn-outline">150 dicas aleatórias</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Hábitos essenciais</div></div>
+    <div class="stat"><div class="stat-num">40+</div><div class="stat-label">Alimentos saudáveis</div></div>
+    <div class="stat"><div class="stat-num">150</div><div class="stat-label">Dicas no gerador</div></div>
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">Trocas inteligentes</div></div>
+  </div>
+</div>
+
+<!-- HÁBITOS -->
+<section id="dicas">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Fundamentos</div>
+      <h2 class="section-title">7 Hábitos que<br>transformam seu corpo</h2>
+      <p class="section-sub">Pequenas mudanças diárias produzem resultados duradouros. Comece com 2 ou 3 e vá adicionando ao longo das semanas.</p>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card reveal" style="--card-accent:#6ddd7a">
+        <span class="tip-number">01</span>
+        <div class="tip-icon">💧</div>
+        <h3>Beba mais água</h3>
+        <p>Tente tomar pelo menos 2 litros por dia. A água acelera o metabolismo, reduz a sensação de fome e elimina toxinas. Comece cada manhã com um copo de água em jejum.</p>
+      </div>
+      <div class="tip-card reveal" style="--card-accent:#4dc4f0">
+        <span class="tip-number">02</span>
+        <div class="tip-icon">🥤</div>
+        <h3>Diminua o refrigerante</h3>
+        <p>Um copo de refrigerante tem até 10 colheres de açúcar. Reduza gradualmente: corte uma lata por dia e substitua por água com limão, chá frio ou água com gás natural.</p>
+      </div>
+      <div class="tip-card reveal" style="--card-accent:#ffd166">
+        <span class="tip-number">03</span>
+        <div class="tip-icon">🍎</div>
+        <h3>Coma frutas diariamente</h3>
+        <p>Frutas fornecem fibras, vitaminas e açúcares naturais que saciam sem inflar a barriga. Escolha 2 frutas por dia como lanche entre as refeições principais.</p>
+      </div>
+      <div class="tip-card reveal" style="--card-accent:#ff9f66">
+        <span class="tip-number">04</span>
+        <div class="tip-icon">🚫</div>
+        <h3>Evite açúcar em excesso</h3>
+        <p>O açúcar em excesso vira gordura abdominal. Leia rótulos e fique atento a alimentos industrializados. Prefira adoçar naturalmente com mel, tâmara ou fruta in natura.</p>
+      </div>
+      <div class="tip-card reveal" style="--card-accent:#d4a5ff">
+        <span class="tip-number">05</span>
+        <div class="tip-icon">🍔</div>
+        <h3>Reduza o fast food</h3>
+        <p>Lanches de fast food têm calorias escondidas, gorduras trans e muito sódio. Limite a no máximo 1 vez por semana e compense com refeições saudáveis nos dias seguintes.</p>
+      </div>
+      <div class="tip-card reveal" style="--card-accent:#ff6b6b">
+        <span class="tip-number">06</span>
+        <div class="tip-icon">🍳</div>
+        <h3>Prefira comida caseira</h3>
+        <p>Cozinhar em casa dá controle sobre ingredientes e porções. Prepare refeições simples com arroz, feijão, legumes e proteína magra — clássico brasileiro e muito eficiente.</p>
+      </div>
+      <div class="tip-card reveal" style="--card-accent:#6ddd7a">
+        <span class="tip-number">07</span>
+        <div class="tip-icon">⚖️</div>
+        <h3>Controle as porções</h3>
+        <p>Não precisa pesar tudo. Use o prato como guia: ½ de vegetais, ¼ de proteína e ¼ de carboidratos. Coma devagar e pare antes de se sentir completamente cheio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALIMENTOS SAUDÁVEIS -->
+<section id="alimentos">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Guia de alimentos</div>
+      <h2 class="section-title">Alimentos que<br>fazem bem de verdade</h2>
+      <p class="section-sub">Conheça os melhores aliados do emagrecimento saudável, organizados por categoria.</p>
+    </div>
+    <div class="food-tabs reveal">
+      <button class="food-tab active" onclick="showTab('frutas', this)">🍎 Frutas</button>
+      <button class="food-tab" onclick="showTab('legumes', this)">🥦 Legumes</button>
+      <button class="food-tab" onclick="showTab('proteinas', this)">🥚 Proteínas</button>
+      <button class="food-tab" onclick="showTab('graos', this)">🌾 Grãos</button>
+      <button class="food-tab" onclick="showTab('gorduras', this)">🥑 Gorduras boas</button>
+      <button class="food-tab" onclick="showTab('bebidas', this)">🍵 Bebidas</button>
+    </div>
+
+    <!-- FRUTAS -->
+    <div class="food-panel active" id="tab-frutas">
+      <div class="food-card reveal"><div class="food-emoji">🍌</div><div class="food-info"><h4>Banana</h4><p>Rica em potássio, fibras e triptofano. Sacia rápido e dá energia duradoura. Ótima pré-treino.</p><span class="food-kcal">~89 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🍎</div><div class="food-info"><h4>Maçã</h4><p>Alta em pectina, fibra que aumenta a saciedade e ajuda a regularizar o intestino.</p><span class="food-kcal">~52 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🍓</div><div class="food-info"><h4>Morango</h4><p>Baixíssimo em calorias e rico em vitamina C e antioxidantes. Perfeito para sobremesa saudável.</p><span class="food-kcal">~32 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🫐</div><div class="food-info"><h4>Mirtilo (Blueberry)</h4><p>Superfruta com flavonoides que combatem inflamação e gordura abdominal. Ótimo no iogurte.</p><span class="food-kcal">~57 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🍉</div><div class="food-info"><h4>Melancia</h4><p>Mais de 90% água. Hidrata, sacia e tem poucas calorias. Perfeita para calor e pós-exercício.</p><span class="food-kcal">~30 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🍊</div><div class="food-info"><h4>Laranja</h4><p>Rica em vitamina C, fibras e compostos anti-inflamatórios. Prefira a fruta inteira ao suco.</p><span class="food-kcal">~47 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🥭</div><div class="food-info"><h4>Manga</h4><p>Fonte de betacaroteno e vitamina A. Doce natural que ajuda a controlar a vontade de açúcar.</p><span class="food-kcal">~60 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🍍</div><div class="food-info"><h4>Abacaxi</h4><p>Contém bromelina, enzima que auxilia na digestão e reduz inchaço. Ótimo após refeições.</p><span class="food-kcal">~50 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🥝</div><div class="food-info"><h4>Kiwi</h4><p>Uma das frutas mais nutritivas. Mais vitamina C que a laranja e excelente para o intestino.</p><span class="food-kcal">~61 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🍇</div><div class="food-info"><h4>Uva</h4><p>Fonte de resveratrol, poderoso antioxidante. Prefira as uvas escuras para mais benefícios.</p><span class="food-kcal">~67 kcal / 100g</span></div></div>
+    </div>
+
+    <!-- LEGUMES -->
+    <div class="food-panel" id="tab-legumes">
+      <div class="food-card reveal"><div class="food-emoji">🥦</div><div class="food-info"><h4>Brócolis</h4><p>Um dos vegetais mais nutritivos. Rico em cálcio, ferro, vitamina C e fibras. Coma 3x por semana.</p><span class="food-kcal">~34 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🥕</div><div class="food-info"><h4>Cenoura</h4><p>Alta em betacaroteno e fibras. Ótima crua como lanche ou cozida no almoço e jantar.</p><span class="food-kcal">~41 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🍅</div><div class="food-info"><h4>Tomate</h4><p>Rico em licopeno, antioxidante que protege o coração. Versátil e com pouquíssimas calorias.</p><span class="food-kcal">~18 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🥬</div><div class="food-info"><h4>Espinafre</h4><p>Fonte de ferro, magnésio e vitamina K. Praticamente sem calorias e pode ser usado em tudo.</p><span class="food-kcal">~23 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🧄</div><div class="food-info"><h4>Alho</h4><p>Anti-inflamatório natural, reduz colesterol e melhora a imunidade. Use em todas as preparações.</p><span class="food-kcal">~149 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🫑</div><div class="food-info"><h4>Pimentão</h4><p>O vermelho tem mais vitamina C que a laranja. Baixíssimo em calorias e muito saboroso.</p><span class="food-kcal">~31 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🥒</div><div class="food-info"><h4>Pepino</h4><p>96% água. Hidrata, desinchaça e tem praticamente zero calorias. Excelente lanche crocante.</p><span class="food-kcal">~16 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🫚</div><div class="food-info"><h4>Abobrinha</h4><p>Muito versátil, pode substituir o macarrão. Cheia de água e nutrientes, poucas calorias.</p><span class="food-kcal">~17 kcal / 100g</span></div></div>
+    </div>
+
+    <!-- PROTEÍNAS -->
+    <div class="food-panel" id="tab-proteinas">
+      <div class="food-card reveal"><div class="food-emoji">🥚</div><div class="food-info"><h4>Ovo</h4><p>Proteína completa com todos os aminoácidos essenciais. Sacia por horas e é baratíssimo. Coma com gema!</p><span class="food-kcal">~155 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🍗</div><div class="food-info"><h4>Frango (peito)</h4><p>A proteína magra mais popular. Grelhado ou assado é um dos melhores alimentos para emagrecer.</p><span class="food-kcal">~165 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🐟</div><div class="food-info"><h4>Peixe (atum, sardinha)</h4><p>Ômega-3, proteína de alta qualidade e pouquíssima gordura ruim. Coma 2x na semana pelo menos.</p><span class="food-kcal">~130 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🫘</div><div class="food-info"><h4>Feijão</h4><p>O clássico brasileiro. Rico em fibras, proteína e ferro. A dupla arroz+feijão é quase perfeita.</p><span class="food-kcal">~127 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🥛</div><div class="food-info"><h4>Iogurte grego (natural)</h4><p>Rico em proteína e probióticos que melhoram a flora intestinal e ajudam no emagrecimento.</p><span class="food-kcal">~97 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🥩</div><div class="food-info"><h4>Carne vermelha magra</h4><p>Patinho ou coxão mole têm boa proteína e ferro. Consuma com moderação, 2x por semana.</p><span class="food-kcal">~150 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🌿</div><div class="food-info"><h4>Lentilha</h4><p>Proteína vegetal com muito ferro e fibras. Deixa a fome longe por horas. Ótima em sopas e saladas.</p><span class="food-kcal">~116 kcal / 100g</span></div></div>
+    </div>
+
+    <!-- GRÃOS -->
+    <div class="food-panel" id="tab-graos">
+      <div class="food-card reveal"><div class="food-emoji">🌾</div><div class="food-info"><h4>Aveia</h4><p>Beta-glucana que reduz colesterol e dá saciedade prolongada. Perfeita no café da manhã.</p><span class="food-kcal">~389 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🍚</div><div class="food-info"><h4>Arroz integral</h4><p>Mantém a casca com fibras e vitaminas do complexo B. Mais nutritivo que o branco e igual no sabor.</p><span class="food-kcal">~111 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🌱</div><div class="food-info"><h4>Quinoa</h4><p>Único vegetal com proteína completa. Rica em ferro, magnésio e fibras. Substitui o arroz facilmente.</p><span class="food-kcal">~120 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🍞</div><div class="food-info"><h4>Pão integral de verdade</h4><p>Confira se farinha integral é o primeiro ingrediente. Mais fibras e índice glicêmico mais baixo.</p><span class="food-kcal">~247 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🌽</div><div class="food-info"><h4>Milho (cozido)</h4><p>Fonte de fibras e vitaminas do grupo B. Muito mais saudável do que os ultraprocessados de milho.</p><span class="food-kcal">~86 kcal / 100g</span></div></div>
+    </div>
+
+    <!-- GORDURAS BOAS -->
+    <div class="food-panel" id="tab-gorduras">
+      <div class="food-card reveal"><div class="food-emoji">🥑</div><div class="food-info"><h4>Abacate</h4><p>Gordura monoinsaturada que sacia e protege o coração. Rico em potássio e vitaminas. Um quarto por dia.</p><span class="food-kcal">~160 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🥜</div><div class="food-info"><h4>Castanha-do-pará</h4><p>Apenas 1 ou 2 unidades por dia já fornecem todo o selênio necessário. Poderoso antioxidante.</p><span class="food-kcal">~656 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🫒</div><div class="food-info"><h4>Azeite extravirgem</h4><p>Gordura do mediterrâneo. Um fio cru sobre a salada preserva todos os polifenóis anti-inflamatórios.</p><span class="food-kcal">~884 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🌰</div><div class="food-info"><h4>Nozes e amêndoas</h4><p>Ômega-3 vegetal, vitamina E e magnésio. Uma pequena porção (30g) como lanche é ideal.</p><span class="food-kcal">~654 kcal / 100g</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🐟</div><div class="food-info"><h4>Salmão</h4><p>Ômega-3 em abundância que reduz inflamação, melhora o humor e acelera o metabolismo.</p><span class="food-kcal">~208 kcal / 100g</span></div></div>
+    </div>
+
+    <!-- BEBIDAS -->
+    <div class="food-panel" id="tab-bebidas">
+      <div class="food-card reveal"><div class="food-emoji">💧</div><div class="food-info"><h4>Água</h4><p>A bebida mais importante. Beba 2L por dia. Adicione limão, hortelã ou pepino para variar o sabor.</p><span class="food-kcal">0 kcal</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🍵</div><div class="food-info"><h4>Chá verde</h4><p>Catequinas que aceleram o metabolismo e queimam gordura. Tome 2 xícaras por dia sem açúcar.</p><span class="food-kcal">~2 kcal / xícara</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🌺</div><div class="food-info"><h4>Chá de hibisco</h4><p>Diurético natural, reduz retenção de líquido e ajuda a combater a gordura abdominal.</p><span class="food-kcal">~2 kcal / xícara</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🫚</div><div class="food-info"><h4>Água de coco</h4><p>Hidratação natural com eletrólitos. Muito melhor que bebidas esportivas industrializadas.</p><span class="food-kcal">~19 kcal / 100ml</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">☕</div><div class="food-info"><h4>Café puro (sem açúcar)</h4><p>Cafeína acelera o metabolismo em até 11%. Tome com moderação, até 3 xícaras por dia.</p><span class="food-kcal">~2 kcal / xícara</span></div></div>
+      <div class="food-card reveal"><div class="food-emoji">🥛</div><div class="food-info"><h4>Leite vegetal (aveia/amêndoa)</h4><p>Alternativa leve ao leite integral. Menos gordura saturada e muitas versões sem açúcar adicionado.</p><span class="food-kcal">~40 kcal / 100ml</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GERADOR DE DICAS -->
+<section id="gerador">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label">Interativo</div>
+      <h2 class="section-title">Gerador de dicas</h2>
+      <p class="section-sub" style="margin:0 auto">150 dicas organizadas por categoria. Filtre pelo tema que mais te interessa ou explore todas!</p>
+    </div>
+    <div class="tip-machine reveal">
+      <div class="tip-filter">
+        <button class="filter-btn active" onclick="setFilter('todas', this)">Todas</button>
+        <button class="filter-btn" onclick="setFilter('agua', this)">💧 Água</button>
+        <button class="filter-btn" onclick="setFilter('alimentacao', this)">🥗 Alimentação</button>
+        <button class="filter-btn" onclick="setFilter('habitos', this)">⏰ Hábitos</button>
+        <button class="filter-btn" onclick="setFilter('mente', this)">🧘 Mente</button>
+        <button class="filter-btn" onclick="setFilter('movimento', this)">🚶 Movimento</button>
+        <button class="filter-btn" onclick="setFilter('sono', this)">🛌 Sono</button>
+      </div>
+      <div class="tip-display" id="tipDisplay">
+        <span class="tip-display-emoji" id="tipEmoji">✨</span>
+        <p class="tip-display-text" id="tipText">Escolha uma categoria acima ou clique em "Gerar dica" para começar!</p>
+        <span class="tip-category-badge" id="tipCat" style="display:none"></span>
+      </div>
+      <div class="generator-controls">
+        <button class="btn-generate" onclick="generateTip()">
+          <span class="spin">⚡</span> Gerar dica saudável
+        </button>
+        <div class="tip-progress">
+          <div class="tip-counter" id="tipCounter">0 de 150 dicas geradas</div>
+          <div class="tip-progress-bar-bg"><div class="tip-progress-bar" id="tipBar"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JORNADA -->
+<section class="journey">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label">Sua progressão</div>
+      <h2 class="section-title">Cada semana mais perto</h2>
+      <p class="section-sub" style="margin:0 auto">Não tente mudar tudo de uma vez. Siga este caminho gradual para criar hábitos que realmente duram.</p>
+    </div>
+    <div class="journey-track reveal">
+      <div class="journey-step active"><div class="journey-dot">🌱</div><h4>Semana 1</h4><p>Beber mais água e cortar refrigerante</p></div>
+      <div class="journey-step active"><div class="journey-dot">🍎</div><h4>Semana 2</h4><p>Incluir frutas e reduzir açúcar</p></div>
+      <div class="journey-step active"><div class="journey-dot">🍳</div><h4>Semana 3</h4><p>Cozinhar mais em casa</p></div>
+      <div class="journey-step"><div class="journey-dot">⚖️</div><h4>Semana 4</h4><p>Controlar porções e consolidar</p></div>
+      <div class="journey-step"><div class="journey-dot">🏆</div><h4>Mês 2+</h4><p>Manutenção e novos objetivos</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TROCAS INTELIGENTES -->
+<section id="trocas">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Substituições</div>
+      <h2 class="section-title">Trocas inteligentes</h2>
+      <p class="section-sub">Pequenas substituições fazem uma diferença enorme no longo prazo. Sem abrir mão do prazer de comer bem.</p>
+    </div>
+    <div class="swaps-grid">
+      <div class="swap-card reveal"><span class="swap-tag">Bebidas</span><div class="swap-row"><div class="swap-item bad"><span class="emoji">🥤</span><span class="label">Refrigerante</span></div><div class="swap-arrow">→</div><div class="swap-item good"><span class="emoji">💧</span><span class="label">Água com limão</span></div></div><p class="swap-benefit">Elimina até 150 calorias por copo e zero açúcar. Após 2 semanas você já não sentirá tanta falta.</p></div>
+      <div class="swap-card reveal"><span class="swap-tag">Lanches</span><div class="swap-row"><div class="swap-item bad"><span class="emoji">🍟</span><span class="label">Salgadinho</span></div><div class="swap-arrow">→</div><div class="swap-item good"><span class="emoji">🍎</span><span class="label">Fruta fresca</span></div></div><p class="swap-benefit">Troca 500 cal vazias por vitaminas, fibras e saciedade real. Banana, maçã e uva são ótimas opções.</p></div>
+      <div class="swap-card reveal"><span class="swap-tag">Doces</span><div class="swap-row"><div class="swap-item bad"><span class="emoji">🍫</span><span class="label">Chocolate ao leite</span></div><div class="swap-arrow">→</div><div class="swap-item good"><span class="emoji">🍓</span><span class="label">Frutas com mel</span></div></div><p class="swap-benefit">Satisfaz o desejo por doce com muito menos calorias e muito mais nutrientes. Pode comer sem culpa!</p></div>
+      <div class="swap-card reveal"><span class="swap-tag">Refeições</span><div class="swap-row"><div class="swap-item bad"><span class="emoji">🍔</span><span class="label">Fast food</span></div><div class="swap-arrow">→</div><div class="swap-item good"><span class="emoji">🍳</span><span class="label">Comida caseira</span></div></div><p class="swap-benefit">Metade das calorias, zero gordura trans e você escolhe cada ingrediente. Prepare marmitas para facilitar.</p></div>
+      <div class="swap-card reveal"><span class="swap-tag">Bebidas quentes</span><div class="swap-row"><div class="swap-item bad"><span class="emoji">☕</span><span class="label">Café açucarado</span></div><div class="swap-arrow">→</div><div class="swap-item good"><span class="emoji">🍵</span><span class="label">Chá verde</span></div></div><p class="swap-benefit">O chá verde tem antioxidantes que aceleram o metabolismo. Sem calorias e muito benéfico para a saúde.</p></div>
+      <div class="swap-card reveal"><span class="swap-tag">Carboidratos</span><div class="swap-row"><div class="swap-item bad"><span class="emoji">🍞</span><span class="label">Pão branco</span></div><div class="swap-arrow">→</div><div class="swap-item good"><span class="emoji">🌾</span><span class="label">Pão integral</span></div></div><p class="swap-benefit">Mais fibras, digestão mais lenta e saciedade prolongada. Ajuda a evitar picos de insulina.</p></div>
+      <div class="swap-card reveal"><span class="swap-tag">Sobremesa</span><div class="swap-row"><div class="swap-item bad"><span class="emoji">🍦</span><span class="label">Sorvete cremoso</span></div><div class="swap-arrow">→</div><div class="swap-item good"><span class="emoji">🫐</span><span class="label">Açaí puro</span></div></div><p class="swap-benefit">Açaí puro (sem xarope) tem gorduras boas e antioxidantes. Bata com banana para adoçar naturalmente.</p></div>
+      <div class="swap-card reveal"><span class="swap-tag">Petisco</span><div class="swap-row"><div class="swap-item bad"><span class="emoji">🍪</span><span class="label">Biscoito recheado</span></div><div class="swap-arrow">→</div><div class="swap-item good"><span class="emoji">🥜</span><span class="label">Castanhas</span></div></div><p class="swap-benefit">Gorduras saudáveis que saciam muito mais e protegem o coração. Uma porção pequena já basta.</p></div>
+      <div class="swap-card reveal"><span class="swap-tag">Fritura</span><div class="swap-row"><div class="swap-item bad"><span class="emoji">🍳</span><span class="label">Frito no óleo</span></div><div class="swap-arrow">→</div><div class="swap-item good"><span class="emoji">🌬️</span><span class="label">Air fryer / assado</span></div></div><p class="swap-benefit">Mesma crocância, até 80% menos gordura. O sabor é muito parecido e o resultado é muito mais saudável.</p></div>
+      <div class="swap-card reveal"><span class="swap-tag">Macarrão</span><div class="swap-row"><div class="swap-item bad"><span class="emoji">🍝</span><span class="label">Macarrão branco</span></div><div class="swap-arrow">→</div><div class="swap-item good"><span class="emoji">🥒</span><span class="label">Espaguete de abobrinha</span></div></div><p class="swap-benefit">Corte quase 200 calorias por prato e adicione vitaminas. Use um espiralizador ou descascador.</p></div>
+      <div class="swap-card reveal"><span class="swap-tag">Tempero</span><div class="swap-row"><div class="swap-item bad"><span class="emoji">🧂</span><span class="label">Sal em excesso</span></div><div class="swap-arrow">→</div><div class="swap-item good"><span class="emoji">🌿</span><span class="label">Ervas e especiarias</span></div></div><p class="swap-benefit">Manjericão, orégano, cúrcuma e alecrim dão sabor sem sódio. A cúrcuma ainda tem efeito anti-inflamatório.</p></div>
+      <div class="swap-card reveal"><span class="swap-tag">Iogurte</span><div class="swap-row"><div class="swap-item bad"><span class="emoji">🍮</span><span class="label">Iogurte com frutas</span></div><div class="swap-arrow">→</div><div class="swap-item good"><span class="emoji">🥛</span><span class="label">Iogurte grego puro</span></div></div><p class="swap-benefit">O iogurte com frutas industrializado tem muito açúcar. O grego puro tem mais proteína e menos açúcar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECEITAS RÁPIDAS -->
+<section id="receitas">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Receitas rápidas</div>
+      <h2 class="section-title">Refeições saudáveis<br>e fáceis de fazer</h2>
+      <p class="section-sub">Receitas simples, saborosas e com poucos ingredientes para o seu dia a dia.</p>
+    </div>
+    <div class="recipes-grid">
+      <div class="recipe-card reveal">
+        <div class="recipe-header">
+          <div class="recipe-emoji">🥣</div>
+          <div class="recipe-meta">
+            <h3>Bowl de Aveia com Frutas</h3>
+            <div class="recipe-badges"><span class="recipe-badge">Café da manhã</span><span class="recipe-badge time">⏱ 5 min</span><span class="recipe-badge cal">~300 kcal</span></div>
+          </div>
+        </div>
+        <ul class="recipe-steps">
+          <li>4 colheres de aveia em flocos finos</li>
+          <li>150ml de leite ou bebida vegetal</li>
+          <li>1 banana fatiada e frutas vermelhas</li>
+          <li>1 fio de mel e canela a gosto</li>
+          <li>Misture tudo em um pote e deixe 5 minutos na geladeira. Pronto!</li>
+        </ul>
+      </div>
+      <div class="recipe-card reveal">
+        <div class="recipe-header">
+          <div class="recipe-emoji">🥗</div>
+          <div class="recipe-meta">
+            <h3>Salada Proteica Completa</h3>
+            <div class="recipe-badges"><span class="recipe-badge">Almoço / Jantar</span><span class="recipe-badge time">⏱ 10 min</span><span class="recipe-badge cal">~380 kcal</span></div>
+          </div>
+        </div>
+        <ul class="recipe-steps">
+          <li>Mix de folhas verdes (rúcula, alface, espinafre)</li>
+          <li>2 ovos cozidos em fatias</li>
+          <li>Tomate cereja, pepino e cenoura ralada</li>
+          <li>100g de atum em conserva no azeite</li>
+          <li>Tempere com azeite, limão, sal e pimenta. Pronto!</li>
+        </ul>
+      </div>
+      <div class="recipe-card reveal">
+        <div class="recipe-header">
+          <div class="recipe-emoji">🍳</div>
+          <div class="recipe-meta">
+            <h3>Omelete Saudável</h3>
+            <div class="recipe-badges"><span class="recipe-badge">Café / Jantar</span><span class="recipe-badge time">⏱ 8 min</span><span class="recipe-badge cal">~250 kcal</span></div>
+          </div>
+        </div>
+        <ul class="recipe-steps">
+          <li>3 ovos inteiros batidos com uma pitada de sal</li>
+          <li>Tomate picado, espinafre e queijo branco ralado</li>
+          <li>Refogue os legumes levemente na frigideira</li>
+          <li>Despeje os ovos e tampe por 3 minutos</li>
+          <li>Dobre ao meio e sirva com salada verde</li>
+        </ul>
+      </div>
+      <div class="recipe-card reveal">
+        <div class="recipe-header">
+          <div class="recipe-emoji">🍲</div>
+          <div class="recipe-meta">
+            <h3>Sopa Detox de Legumes</h3>
+            <div class="recipe-badges"><span class="recipe-badge">Jantar</span><span class="recipe-badge time">⏱ 25 min</span><span class="recipe-badge cal">~180 kcal</span></div>
+          </div>
+        </div>
+        <ul class="recipe-steps">
+          <li>Cenoura, chuchu, abobrinha e couve picados</li>
+          <li>2 dentes de alho e meia cebola refogados</li>
+          <li>Cozinhe tudo em 1 litro de caldo de legumes</li>
+          <li>Tempere com cúrcuma, sal e pimenta-do-reino</li>
+          <li>Bata metade no liquidificador para cremosidade</li>
+        </ul>
+      </div>
+      <div class="recipe-card reveal">
+        <div class="recipe-header">
+          <div class="recipe-emoji">🫙</div>
+          <div class="recipe-meta">
+            <h3>Iogurte com Granola Caseira</h3>
+            <div class="recipe-badges"><span class="recipe-badge">Lanche</span><span class="recipe-badge time">⏱ 3 min</span><span class="recipe-badge cal">~220 kcal</span></div>
+          </div>
+        </div>
+        <ul class="recipe-steps">
+          <li>200g de iogurte grego natural (sem açúcar)</li>
+          <li>2 colheres de granola sem açúcar ou aveia</li>
+          <li>Frutas picadas: morango, banana ou mirtilo</li>
+          <li>1 colher de chá de mel para adoçar (opcional)</li>
+          <li>Monte em camadas num pote e leve para onde quiser!</li>
+        </ul>
+      </div>
+      <div class="recipe-card reveal">
+        <div class="recipe-header">
+          <div class="recipe-emoji">🌮</div>
+          <div class="recipe-meta">
+            <h3>Wrap de Frango Grelhado</h3>
+            <div class="recipe-badges"><span class="recipe-badge">Almoço</span><span class="recipe-badge time">⏱ 20 min</span><span class="recipe-badge cal">~420 kcal</span></div>
+          </div>
+        </div>
+        <ul class="recipe-steps">
+          <li>1 peito de frango temperado com limão e ervas</li>
+          <li>Grelhe e fatie em tiras finas</li>
+          <li>1 tortilha integral aquecida na frigideira</li>
+          <li>Recheie com frango, rúcula, tomate e abacate</li>
+          <li>Enrole e sirva com molho de iogurte com limão</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🥗 Alimentação Inteligente PRO</div>
+  <div class="footer-divider"></div>
+  <p class="footer-text">Este site é educativo e não substitui acompanhamento médico ou nutricional. Consulte um profissional de saúde antes de iniciar qualquer programa alimentar.</p>
+  <p style="margin-top:16px; font-size:0.75rem; color:#3d5c42;">Feito com 💚 para quem quer viver melhor</p>
+</footer>
+
+<script>
+// ── FOOD TABS ──
+function showTab(id, btn) {
+  document.querySelectorAll('.food-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.food-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  // re-trigger reveal for newly visible cards
+  document.querySelectorAll('#tab-' + id + ' .food-card').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 50}ms`;
+    el.classList.remove('visible');
+    setTimeout(() => el.classList.add('visible'), 20);
+  });
+}
+
+// ── 150 DICAS ──
+const allTips = [
+  // ÁGUA (agua) - 22 dicas
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Beba um copo de água assim que acordar. Seu corpo fica 8 horas sem hidratação durante o sono — reponha antes de qualquer coisa." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Coloque uma garrafa de água visível na sua mesa de trabalho. O que você vê, você bebe." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Beba um copo de água antes de cada refeição. Isso reduz a fome em até 22% segundo estudos." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Sua urina deve ser amarelo-pálida. Se estiver escura, você está desidratado. Beba água agora." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Adicione rodelas de limão, pepino ou folhas de hortelã à água para dar sabor sem calorias." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Beba água gelada: seu corpo gasta calorias para aquecer a água até a temperatura corporal." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Configure alarmes no celular a cada 2 horas para lembrar de beber água ao longo do dia." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Quando sentir fome fora de hora, beba primeiro um copo de água. Muitas vezes é sede disfarçada de fome." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Água com gás natural (sem sódio) é uma ótima substituta do refrigerante. Traz a sensação de borbulha." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Chá gelado de hibisco sem açúcar é uma das melhores bebidas para redução da gordura abdominal." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Água morna com suco de meio limão em jejum ativa o metabolismo e auxilia a digestão pela manhã." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Beba pelo menos um copo de água antes de dormir. A hidratação noturna ajuda na recuperação muscular." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Evite bebidas alcoólicas que desidratam. Para cada copo de álcool, beba um copo de água." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Agua de coco natural é o isotônico da natureza: repõe eletrólitos sem corantes ou açúcar industrial." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Comer alimentos ricos em água (pepino, melancia, tomate) também conta para sua hidratação diária." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Compre uma garrafa de 1 litro e se desafie a esvaziar duas por dia. Simples e eficaz." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Chá de gengibre com limão morno combate inflamação, melhora a digestão e aquece o corpo naturalmente." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Em dias de muito calor, aumente o consumo de água para 3 litros. A transpiração exige reposição." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Chá verde sem açúcar tem catequinas que estimulam o metabolismo. Beba 2 xícaras por dia." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Refrigerante zero também não é saudável. Os adoçantes artificiais alteram a flora intestinal. Prefira água." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Uma estratégia simples: beba um copo de água antes de escovar os dentes — manhã e noite." },
+  { emoji:"💧", cat:"agua", label:"Hidratação", text:"Infusão de canela com maçã é uma bebida quente deliciosa, sem calorias e que controla o açúcar no sangue." },
+
+  // ALIMENTAÇÃO (alimentacao) - 40 dicas
+  { emoji:"🥗", cat:"alimentacao", label:"Alimentação", text:"Encha metade do prato com vegetais antes de servir qualquer outra coisa. É a regra mais simples do emagrecimento." },
+  { emoji:"🥗", cat:"alimentacao", label:"Alimentação", text:"Nunca vá ao supermercado com fome. Você vai comprar muito mais alimentos ultraprocessados por impulso." },
+  { emoji:"🍎", cat:"alimentacao", label:"Alimentação", text:"Coma a fruta inteira, não o suco. A fibra desacelera a absorção do açúcar e sacia muito mais." },
+  { emoji:"🥦", cat:"alimentacao", label:"Alimentação", text:"Brócolis refogado com alho e azeite é um dos acompanhamentos mais nutritivos e fáceis de preparar." },
+  { emoji:"🥚", cat:"alimentacao", label:"Alimentação", text:"Ovos são proteína completa e muito baratos. Comer ovos no café da manhã reduz a ingestão calórica no dia." },
+  { emoji:"🍌", cat:"alimentacao", label:"Alimentação", text:"Banana congelada batida no liquidificador vira um sorvete cremoso naturalmente. Zero culpa." },
+  { emoji:"🧂", cat:"alimentacao", label:"Alimentação", text:"Reduza o sal progressivamente. Seus receptores de paladar se adaptam em 2 a 4 semanas." },
+  { emoji:"🌿", cat:"alimentacao", label:"Alimentação", text:"Cúrcuma (açafrão-da-terra) tem curcumina, um dos anti-inflamatórios naturais mais poderosos que existem." },
+  { emoji:"🥗", cat:"alimentacao", label:"Alimentação", text:"Uma salada colorida tem mais nutrientes do que qualquer suplemento. Varie as cores toda semana." },
+  { emoji:"🫘", cat:"alimentacao", label:"Alimentação", text:"O combo arroz com feijão é quase uma proteína completa. Barato, nutritivo e tipicamente brasileiro." },
+  { emoji:"🍳", cat:"alimentacao", label:"Alimentação", text:"Grelhe, asse ou cozinhe no vapor. Evite fritar. O método de cocção é tão importante quanto o alimento." },
+  { emoji:"🧄", cat:"alimentacao", label:"Alimentação", text:"Alho cru amassado tem alicina, substância que reduz colesterol e pressão arterial. Use em molhos e saladas." },
+  { emoji:"🥑", cat:"alimentacao", label:"Alimentação", text:"Um quarto de abacate por dia fornece gordura boa que sacia e protege o coração. Não exagere no total." },
+  { emoji:"🍵", cat:"alimentacao", label:"Alimentação", text:"Canela na aveia ou no chá reduz o pico de glicose após as refeições. Meia colher de chá já é suficiente." },
+  { emoji:"🌰", cat:"alimentacao", label:"Alimentação", text:"Uma castanha-do-pará por dia já fornece todo o selênio que você precisa. Não exagere pois tem muito." },
+  { emoji:"🍓", cat:"alimentacao", label:"Alimentação", text:"Frutas vermelhas (morango, mirtilo, framboesa) têm pouco açúcar e muitos antioxidantes. Coma à vontade." },
+  { emoji:"🥕", cat:"alimentacao", label:"Alimentação", text:"Cenoura crua com pasta de homus é um dos melhores lanches: fibra, proteína e gordura boa juntos." },
+  { emoji:"🍗", cat:"alimentacao", label:"Alimentação", text:"Tempere o frango com limão, alho e ervas por pelo menos 30 minutos antes de grelhar para mais sabor." },
+  { emoji:"🌾", cat:"alimentacao", label:"Alimentação", text:"Troque arroz branco por arroz integral. O sabor é parecido e o ganho nutricional é enorme." },
+  { emoji:"🥛", cat:"alimentacao", label:"Alimentação", text:"Iogurte grego natural tem o dobro de proteína do iogurte comum. Prefira sem açúcar e adicione mel." },
+  { emoji:"🍊", cat:"alimentacao", label:"Alimentação", text:"Coma frutas cítricas diariamente. Vitamina C ajuda na absorção de ferro dos vegetais folhosos." },
+  { emoji:"🫚", cat:"alimentacao", label:"Alimentação", text:"Use azeite extravirgem cru sobre as saladas. Ao aquecer demais, perde as propriedades saudáveis." },
+  { emoji:"🥬", cat:"alimentacao", label:"Alimentação", text:"Espinafre no smoothie verde dá praticamente zero gosto mas adiciona ferro, cálcio e vitaminas ao shake." },
+  { emoji:"🍽️", cat:"alimentacao", label:"Alimentação", text:"Use pratos menores. Pesquisas mostram que o tamanho do prato influencia diretamente quanto você come." },
+  { emoji:"🌱", cat:"alimentacao", label:"Alimentação", text:"Quinoa tem todos os aminoácidos essenciais. É a única proteína vegetal completa disponível como grão." },
+  { emoji:"🫑", cat:"alimentacao", label:"Alimentação", text:"Pimentão vermelho tem três vezes mais vitamina C que a laranja. Coma cru em tiras como lanche." },
+  { emoji:"🐟", cat:"alimentacao", label:"Alimentação", text:"Coma peixe pelo menos 2 vezes por semana. Ômega-3 reduz inflamação e melhora o funcionamento do cérebro." },
+  { emoji:"🧅", cat:"alimentacao", label:"Alimentação", text:"Cebola roxa tem quercetina, flavonoide que combate inflamação e age como prebiótico para o intestino." },
+  { emoji:"🥝", cat:"alimentacao", label:"Alimentação", text:"Dois kiwis antes de dormir melhoram a qualidade do sono segundo estudos. E são ricos em vitamina C." },
+  { emoji:"🍅", cat:"alimentacao", label:"Alimentação", text:"Tomate cozido com azeite libera mais licopeno do que cru. Molho de tomate caseiro é muito nutritivo." },
+  { emoji:"🌽", cat:"alimentacao", label:"Alimentação", text:"Milho cozido é muito mais saudável que salgadinhos de milho. A mesma base, mas sem fritura e aditivos." },
+  { emoji:"🫐", cat:"alimentacao", label:"Alimentação", text:"Mirtilos congelados têm os mesmos nutrientes dos frescos. São mais baratos e ótimos em smoothies." },
+  { emoji:"🥜", cat:"alimentacao", label:"Alimentação", text:"Uma pequena porção de amêndoas (cerca de 23 unidades) como lanche reduz a fome e fornece vitamina E." },
+  { emoji:"🌿", cat:"alimentacao", label:"Alimentação", text:"Manjericão, orégano e salsa frescos elevam o sabor dos pratos sem adicionar calorias ou sódio." },
+  { emoji:"🍋", cat:"alimentacao", label:"Alimentação", text:"Esprema limão sobre tudo: peixe, salada, frango. O ácido cítrico realça sabores e reduz necessidade de sal." },
+  { emoji:"🧇", cat:"alimentacao", label:"Alimentação", text:"Panqueca de banana com ovo (2 ingredientes) é rápida, sem farinha e muito proteica para o café da manhã." },
+  { emoji:"🍲", cat:"alimentacao", label:"Alimentação", text:"Sopas e caldos com legumes são excelentes para o jantar: leves, quentes e muito nutritivos." },
+  { emoji:"🥙", cat:"alimentacao", label:"Alimentação", text:"Prepare marmitas saudáveis no domingo. Planejar a semana toda evita a tentação do fast food no trabalho." },
+  { emoji:"🫙", cat:"alimentacao", label:"Alimentação", text:"Conserve alimentos saudáveis cortados na geladeira: cenoura, pepino e tomate. Facilidade para comer bem." },
+  { emoji:"🥣", cat:"alimentacao", label:"Alimentação", text:"Aveia deixada de molho no leite na noite anterior (overnight oats) fica ainda mais nutritiva e é praticíssima." },
+
+  // HÁBITOS (habitos) - 30 dicas
+  { emoji:"⏰", cat:"habitos", label:"Hábitos", text:"Coma em horários regulares todos os dias. Seu metabolismo é um relógio: a regularidade o torna mais eficiente." },
+  { emoji:"🍽️", cat:"habitos", label:"Hábitos", text:"Mastigue devagar e conte pelo menos 20 mastigadas por bocada. Soa exagerado, mas faz uma diferença real." },
+  { emoji:"📱", cat:"habitos", label:"Hábitos", text:"Coma sem tela. Pessoas que assistem TV comem em média 300 calorias extras por refeição sem perceber." },
+  { emoji:"🛒", cat:"habitos", label:"Hábitos", text:"Faça uma lista de compras antes de ir ao mercado e siga-a. Evita compras por impulso de alimentos ruins." },
+  { emoji:"🍱", cat:"habitos", label:"Hábitos", text:"Prepare marmitas para a semana. Cada marmita que você leva é uma decisão saudável que já foi tomada." },
+  { emoji:"🌅", cat:"habitos", label:"Hábitos", text:"Não pule o café da manhã. Quem come cedo tem menor tendência a comer demais no almoço e jantar." },
+  { emoji:"🌙", cat:"habitos", label:"Hábitos", text:"Encerre sua última refeição pelo menos 2 horas antes de dormir. O metabolismo desacelera à noite." },
+  { emoji:"📦", cat:"habitos", label:"Hábitos", text:"Leia os rótulos dos alimentos. Ingredientes listados primeiro são os mais presentes. Fuja do açúcar no início." },
+  { emoji:"🧊", cat:"habitos", label:"Hábitos", text:"Deixe frutas lavadas e cortadas na geladeira. Quando a opção saudável é mais prática, você a escolhe." },
+  { emoji:"🍴", cat:"habitos", label:"Hábitos", text:"Use talheres menores. Come-se menos e mais devagar quando a colher ou garfo é menor." },
+  { emoji:"🛍️", cat:"habitos", label:"Hábitos", text:"Faça compras no mercado apenas pelo corredor externo: é onde ficam frescos, carnes, laticínios e verduras." },
+  { emoji:"🎯", cat:"habitos", label:"Hábitos", text:"Defina um objetivo específico. Não 'quero emagrecer', mas 'quero perder 4kg em 2 meses'. Mensurável funciona." },
+  { emoji:"📓", cat:"habitos", label:"Hábitos", text:"Registre o que come por uma semana. Só de tomar consciência, as pessoas já melhoram a alimentação." },
+  { emoji:"🏠", cat:"habitos", label:"Hábitos", text:"Mantenha alimentos não saudáveis fora de casa. Você não vai comer o que não tem na despensa." },
+  { emoji:"🔪", cat:"habitos", label:"Hábitos", text:"Aprenda 5 receitas saudáveis fáceis. Ter opções que você sabe fazer bem é a base de uma boa alimentação." },
+  { emoji:"🧹", cat:"habitos", label:"Hábitos", text:"Organize sua geladeira deixando alimentos saudáveis na altura dos olhos. O que você vê primeiro, come primeiro." },
+  { emoji:"📅", cat:"habitos", label:"Hábitos", text:"Planeje o cardápio semanal aos domingos. Cinco minutos de planejamento economizam horas de decisão ruim." },
+  { emoji:"🎉", cat:"habitos", label:"Hábitos", text:"Se sair da dieta um dia, não desista. Um deslize não apaga dias de esforço. Volte na próxima refeição." },
+  { emoji:"🏆", cat:"habitos", label:"Hábitos", text:"Comemore conquistas saudáveis: mais energia, roupas mais folgadas, humor melhor. São sinais reais de progresso." },
+  { emoji:"👥", cat:"habitos", label:"Hábitos", text:"Conte seus objetivos para alguém de confiança. A responsabilidade social aumenta muito a consistência." },
+  { emoji:"🍰", cat:"habitos", label:"Hábitos", text:"Não existe alimento proibido. Existe frequência e porção. Comer pizza uma vez por mês não atrapalha nada." },
+  { emoji:"🌿", cat:"habitos", label:"Hábitos", text:"Reduza gradualmente. Mudanças radicais tendem a durar pouco. Pequenas reduções diárias criam hábitos sólidos." },
+  { emoji:"🥡", cat:"habitos", label:"Hábitos", text:"Em restaurantes, peça o molho separado. Você controlará a quantidade e economizará muitas calorias escondidas." },
+  { emoji:"🍜", cat:"habitos", label:"Hábitos", text:"Reduza o tamanho das porções de carboidrato em 25%. É uma mudança quase imperceptível que gera resultado." },
+  { emoji:"🎵", cat:"habitos", label:"Hábitos", text:"Cozinhar ouvindo música favorita torna o processo mais prazeroso e ajuda a manter a rotina de comer bem." },
+  { emoji:"🥄", cat:"habitos", label:"Hábitos", text:"Sirva-se uma vez e espere 20 minutos antes de repetir. Na maioria das vezes, a fome já passou." },
+  { emoji:"🧃", cat:"habitos", label:"Hábitos", text:"Evite sucos de caixinha mesmo os ditos naturais. A maioria tem mais açúcar que refrigerante por mililitro." },
+  { emoji:"🍕", cat:"habitos", label:"Hábitos", text:"Se pedir pizza, prefira borda fina e recheios vegetais. Reduza para 2 fatias e complemente com salada." },
+  { emoji:"🥤", cat:"habitos", label:"Hábitos", text:"Trocar refrigerante por água por 30 dias consecutivos pode fazer você perder entre 1 e 2 kg apenas com isso." },
+  { emoji:"⚖️", cat:"habitos", label:"Hábitos", text:"Pese-se no máximo 1 vez por semana, sempre no mesmo horário e dia. O peso varia muito dia a dia." },
+
+  // MENTE (mente) - 18 dicas
+  { emoji:"🧘", cat:"mente", label:"Mente & Emoções", text:"Comer por estresse é muito comum. Antes de comer fora de hora, pergunte-se: estou com fome ou estressado?" },
+  { emoji:"😴", cat:"mente", label:"Mente & Emoções", text:"Privação de sono aumenta cortisol e grelina (hormônio da fome). Dormir mal sabota sua dieta mesmo sem saber." },
+  { emoji:"🧠", cat:"mente", label:"Mente & Emoções", text:"Mindful eating: coma com atenção plena. Observe o sabor, textura e aroma. Você se satisfaz com menos." },
+  { emoji:"🌬️", cat:"mente", label:"Mente & Emoções", text:"Antes de comer algo calórico por impulso, respire fundo 5 vezes. O impulso geralmente passa em 10 minutos." },
+  { emoji:"🎯", cat:"mente", label:"Mente & Emoções", text:"Visualize seus objetivos diariamente. A clareza mental sobre o porquê de emagrecer fortalece a motivação." },
+  { emoji:"📔", cat:"mente", label:"Mente & Emoções", text:"Anote seus sentimentos antes de comer em excesso. Isso ajuda a identificar gatilhos emocionais da comida." },
+  { emoji:"🤗", cat:"mente", label:"Mente & Emoções", text:"Seja gentil consigo mesmo. Autopunição após um deslize alimentar aumenta a chance de mais excessos." },
+  { emoji:"🧘", cat:"mente", label:"Mente & Emoções", text:"Meditação de 10 minutos por dia reduz cortisol e diminui os episódios de comer emocional comprovadamente." },
+  { emoji:"🌅", cat:"mente", label:"Mente & Emoções", text:"Uma manhã tranquila sem pressa resulta em melhores escolhas alimentares ao longo de todo o dia." },
+  { emoji:"💆", cat:"mente", label:"Mente & Emoções", text:"Ansiedade e dieta são inimigos. Cuide da saúde mental tanto quanto cuida da alimentação — são inseparáveis." },
+  { emoji:"🎨", cat:"mente", label:"Mente & Emoções", text:"Encontre um hobby que substitua o comer entediado: ler, desenhar, jardinagem. Mãos ocupadas não comem." },
+  { emoji:"🤝", cat:"mente", label:"Mente & Emoções", text:"Convide alguém para sua jornada saudável. Dividir objetivos aumenta o prazer e a consistência." },
+  { emoji:"📱", cat:"mente", label:"Mente & Emoções", text:"Use apps de registro alimentar por 2 semanas. A consciência do que você come é o primeiro passo real." },
+  { emoji:"🌿", cat:"mente", label:"Mente & Emoções", text:"Não rotule alimentos como proibidos. Restrição extrema aumenta a compulsão. Prefira equilíbrio consciente." },
+  { emoji:"☀️", cat:"mente", label:"Mente & Emoções", text:"Exposição ao sol pela manhã regula o ritmo circadiano, melhora o humor e ajuda no controle do apetite." },
+  { emoji:"🎶", cat:"mente", label:"Mente & Emoções", text:"Músicas calmas durante as refeições fazem você comer mais devagar e prestar mais atenção à saciedade." },
+  { emoji:"🦋", cat:"mente", label:"Mente & Emoções", text:"Foque em como você se sente, não no número da balança. Mais energia, sono melhor e humor são o real prêmio." },
+  { emoji:"🧩", cat:"mente", label:"Mente & Emoções", text:"Divida seu objetivo grande em metas pequenas semanais. Pequenas vitórias sustentam a motivação a longo prazo." },
+
+  // MOVIMENTO (movimento) - 20 dicas
+  { emoji:"🚶", cat:"movimento", label:"Movimento", text:"Uma caminhada de 30 minutos após o almoço queima calorias, melhora a digestão e regula o açúcar no sangue." },
+  { emoji:"🪜", cat:"movimento", label:"Movimento", text:"Suba escadas sempre que possível. Escadas queimam 10x mais calorias por minuto do que uma caminhada plana." },
+  { emoji:"💃", cat:"movimento", label:"Movimento", text:"Dançar em casa conta como exercício. 30 minutos de dança animada queimam entre 200 e 400 calorias." },
+  { emoji:"🧹", cat:"movimento", label:"Movimento", text:"Faxinar a casa energicamente por 30 minutos queima cerca de 150 calorias e ainda deixa o ambiente limpo." },
+  { emoji:"🐕", cat:"movimento", label:"Movimento", text:"Passeios com o cachorro são exercício real. Três passeios de 10 minutos equivalem a uma caminhada de 30." },
+  { emoji:"🚴", cat:"movimento", label:"Movimento", text:"Andar de bicicleta até o trabalho ou mercado elimina calorias e ainda economiza transporte." },
+  { emoji:"🏊", cat:"movimento", label:"Movimento", text:"Natação é um dos exercícios mais completos: trabalha todo o corpo sem impacto nas articulações." },
+  { emoji:"🧘", cat:"movimento", label:"Movimento", text:"Yoga combina fortalecimento, equilíbrio e controle mental. É excelente para iniciantes sem experiência." },
+  { emoji:"⏱️", cat:"movimento", label:"Movimento", text:"HIIT de 20 minutos queima mais gordura do que 40 minutos de caminhada moderada. Eficiência máxima." },
+  { emoji:"🎯", cat:"movimento", label:"Movimento", text:"Coloque um pedômetro ou use o celular para contar passos. Meta inicial: 7.000 passos por dia." },
+  { emoji:"🛁", cat:"movimento", label:"Movimento", text:"Ducha fria de 30 segundos ao final do banho ativa o metabolismo e estimula a queima de gordura marrom." },
+  { emoji:"🪑", cat:"movimento", label:"Movimento", text:"Levante e ande por 2 minutos a cada hora de trabalho sentado. O sedentarismo contínuo prejudica o metabolismo." },
+  { emoji:"🏋️", cat:"movimento", label:"Movimento", text:"Musculação 3x por semana aumenta a massa muscular, que por sua vez queima mais calorias em repouso." },
+  { emoji:"🌄", cat:"movimento", label:"Movimento", text:"Caminhar em subida ou morro aumenta em até 60% o gasto calórico em relação à caminhada plana." },
+  { emoji:"🎾", cat:"movimento", label:"Movimento", text:"Esportes recreativos como vôlei de praia ou tênis são exercícios divertidos e queimam muitas calorias." },
+  { emoji:"🧗", cat:"movimento", label:"Movimento", text:"Alongamentos diários de 10 minutos melhoram a postura, circulação e preparam o corpo para atividades." },
+  { emoji:"🌿", cat:"movimento", label:"Movimento", text:"Jardinagem por 45 minutos queima de 200 a 300 calorias e ainda é terapêutica para a mente." },
+  { emoji:"🚶", cat:"movimento", label:"Movimento", text:"Estacione o carro mais longe ou desça do ônibus um ponto antes. São passos extras que somam calorias." },
+  { emoji:"💪", cat:"movimento", label:"Movimento", text:"Faça agachamentos enquanto escova os dentes. São 2 minutos de exercício que você já ia fazer mesmo." },
+  { emoji:"🏃", cat:"movimento", label:"Movimento", text:"Comece a correr com intervalos: corra 1 minuto, ande 2. Repita por 20 minutos. É um ótimo começo." },
+
+  // SONO (sono) - 20 dicas
+  { emoji:"🛌", cat:"sono", label:"Sono & Descanso", text:"Dormir menos de 6 horas eleva o cortisol (hormônio do estresse), que aumenta o acúmulo de gordura abdominal." },
+  { emoji:"📵", cat:"sono", label:"Sono & Descanso", text:"Desligue as telas 1 hora antes de dormir. A luz azul suprime a melatonina e prejudica a qualidade do sono." },
+  { emoji:"🌡️", cat:"sono", label:"Sono & Descanso", text:"Quartos mais frescos (em torno de 18°C) favorecem um sono mais profundo e reparador. Ventile o quarto." },
+  { emoji:"☕", cat:"sono", label:"Sono & Descanso", text:"Evite cafeína depois das 14h. A meia-vida da cafeína é de 5 a 6 horas — ela ainda estará no seu sangue à noite." },
+  { emoji:"🌙", cat:"sono", label:"Sono & Descanso", text:"Estabeleça um horário fixo para dormir e acordar, mesmo nos finais de semana. O ritmo circadiano agradece." },
+  { emoji:"🛁", cat:"sono", label:"Sono & Descanso", text:"Um banho morno 1 hora antes de dormir ajuda o corpo a relaxar e facilita o início do sono profundo." },
+  { emoji:"🍌", cat:"sono", label:"Sono & Descanso", text:"Banana, aveia e kiwi têm triptofano, precursor da melatonina. Comer esses alimentos à noite melhora o sono." },
+  { emoji:"📖", cat:"sono", label:"Sono & Descanso", text:"Ler um livro físico antes de dormir é uma das melhores formas de desacelerar a mente sem usar telas." },
+  { emoji:"🧘", cat:"sono", label:"Sono & Descanso", text:"Exercícios de respiração 4-7-8 (inspira 4s, segura 7s, expira 8s) induzem o relaxamento e facilitam o sono." },
+  { emoji:"🪴", cat:"sono", label:"Sono & Descanso", text:"Plantas como lavanda e aloe vera no quarto podem melhorar a qualidade do ar e ajudar no relaxamento." },
+  { emoji:"🎵", cat:"sono", label:"Sono & Descanso", text:"Sons da natureza (chuva, floresta, oceano) ou música instrumental relaxante ajudam a adormecer mais rápido." },
+  { emoji:"🍷", cat:"sono", label:"Sono & Descanso", text:"Álcool parece relaxante mas fragmenta o sono. Você dorme mais leve e acorda mais cansado na manhã seguinte." },
+  { emoji:"🌅", cat:"sono", label:"Sono & Descanso", text:"Luz solar logo ao acordar regula o relógio biológico e melhora o sono da noite seguinte. Abra as janelas." },
+  { emoji:"💤", cat:"sono", label:"Sono & Descanso", text:"Soneca de 20 minutos (não mais) após o almoço recarrega as energias sem prejudicar o sono noturno." },
+  { emoji:"📝", cat:"sono", label:"Sono & Descanso", text:"Escreva numa lista as tarefas do dia seguinte antes de dormir. Esvazia a mente e reduz a ansiedade noturna." },
+  { emoji:"🌿", cat:"sono", label:"Sono & Descanso", text:"Chá de camomila ou valeriana antes de dormir tem efeito calmante comprovado. Sem açúcar, por favor." },
+  { emoji:"📵", cat:"sono", label:"Sono & Descanso", text:"Coloque o celular fora do quarto ou em modo avião. Notificações à noite fragmentam o sono sem você perceber." },
+  { emoji:"🛏️", cat:"sono", label:"Sono & Descanso", text:"Use a cama só para dormir. Trabalhar ou assistir series na cama confunde o cérebro sobre o propósito do espaço." },
+  { emoji:"🌙", cat:"sono", label:"Sono & Descanso", text:"Sono de qualidade equilibra os hormônios leptina e grelina, regulando diretamente sua fome no dia seguinte." },
+  { emoji:"⏰", cat:"sono", label:"Sono & Descanso", text:"Acorde sem desligar o alarme repetidamente (snooze). Cada ciclo interrompido aumenta o cansaço e a irritação." },
+];
+
+let currentFilter = 'todas';
+let filteredTips = [...allTips];
+let usedIndices = [];
+let tipCount = 0;
+let lastIndex = -1;
+
+function setFilter(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (filter === 'todas') {
+    filteredTips = [...allTips];
+  } else {
+    filteredTips = allTips.filter(t => t.cat === filter);
+  }
+  usedIndices = [];
+  tipCount = 0;
+  updateCounter();
+  // reset display
+  document.getElementById('tipEmoji').textContent = '✨';
+  document.getElementById('tipText').textContent = 'Filtro aplicado! Clique em "Gerar dica" para começar.';
+  document.getElementById('tipCat').style.display = 'none';
+  document.getElementById('tipDisplay').style.borderColor = '';
+}
+
+function updateCounter() {
+  const total = filteredTips.length;
+  document.getElementById('tipCounter').textContent = `${tipCount} de ${total} dicas geradas`;
+  const pct = total > 0 ? (tipCount / total) * 100 : 0;
+  document.getElementById('tipBar').style.width = Math.min(pct, 100) + '%';
+}
+
+function generateTip() {
+  if (filteredTips.length === 0) return;
+
+  // Se todas as dicas já foram mostradas, reinicia o ciclo
+  if (usedIndices.length >= filteredTips.length) {
+    usedIndices = [];
+  }
+
+  // Pega índices ainda não usados
+  const available = filteredTips.map((_, i) => i).filter(i => !usedIndices.includes(i));
+  const pick = available[Math.floor(Math.random() * available.length)];
+  usedIndices.push(pick);
+  tipCount++;
+
+  const tip = filteredTips[pick];
+  const emojiEl = document.getElementById('tipEmoji');
+  const textEl = document.getElementById('tipText');
+  const catEl = document.getElementById('tipCat');
+  const displayEl = document.getElementById('tipDisplay');
+
+  emojiEl.style.animation = 'none';
+  textEl.style.animation = 'none';
+  catEl.style.animation = 'none';
+  void emojiEl.offsetWidth;
+
+  emojiEl.textContent = tip.emoji;
+  textEl.textContent = tip.text;
+  catEl.textContent = tip.label;
+  catEl.style.display = 'inline-block';
+
+  emojiEl.style.animation = 'pop 0.4s cubic-bezier(0.34,1.56,0.64,1) both';
+  textEl.style.animation = 'fadein 0.4s 0.08s ease both';
+  catEl.style.animation = 'fadein 0.5s 0.12s ease both';
+
+  displayEl.style.borderColor = 'rgba(109,221,122,0.45)';
+  setTimeout(() => { displayEl.style.borderColor = ''; }, 700);
+
+  updateCounter();
+}
+
+// ── FOOD TABS INIT ──
+document.querySelectorAll('#tab-frutas .food-card').forEach((el, i) => {
+  el.style.transitionDelay = `${i * 50}ms`;
+});
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.tips-grid .tip-card, .swaps-grid .swap-card, .recipes-grid .recipe-card').forEach((el, i) => {
+  el.style.transitionDelay = `${(i % 3) * 80}ms`;
+});
+
+revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+  </html>
